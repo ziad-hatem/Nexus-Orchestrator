@@ -323,7 +323,7 @@ test("internal events route enforces bearer auth and validates payloads", async 
         Authorization: "Bearer secret-token",
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ eventKey: "ticket.created" }),
+      body: JSON.stringify({ eventKey: "membership.created" }),
     }),
   );
   assert.equal(invalidPayloadResponse.status, 400);
@@ -349,9 +349,9 @@ test("internal events route accepts valid events and maps duplicate and rate-lim
       },
       body: JSON.stringify({
         eventId: "evt_1",
-        eventKey: "ticket.created",
-        source: "tickets",
-        payload: { ticketId: "T-1" },
+        eventKey: "membership.created",
+        source: "membership-service",
+        payload: { membershipId: "M-1" },
       }),
     }),
   );
@@ -381,8 +381,8 @@ test("internal events route accepts valid events and maps duplicate and rate-lim
         },
         body: JSON.stringify({
           eventId: "evt_1",
-          eventKey: "payment.failed",
-          source: "billing",
+          eventKey: "organization.updated",
+          source: "organization-service",
           payload: {},
         }),
       }),

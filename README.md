@@ -1,5 +1,7 @@
 # Nexus Orchestrator
 
+[![CI](https://github.com/ziad-hatem/Nexus-Orchestrator/actions/workflows/ci.yml/badge.svg)](https://github.com/ziad-hatem/Nexus-Orchestrator/actions/workflows/ci.yml)
+
 A multi-tenant workflow-automation platform (Zapier/n8n-style): organizations build workflows, wire them to webhook triggers and conditional branches, run them through a queued execution engine backed by a standalone worker process, and monitor runs through an audit log and operations dashboard.
 
 Built solo, phase by phase, with a dedicated test suite gating every phase before the next began. Full case-study writeup and metrics in [`nexus-orchestrator/`](nexus-orchestrator/case-study.json).
@@ -66,7 +68,9 @@ npm run test:security
 npm run test:phase-four   # etc. — see package.json for the full list
 ```
 
-54 test files under `tests/`, run via Node's built-in test runner (`tsx --test`). No CI is configured — the suite is local-only, so run it before committing.
+198 tests in 55 files under `tests/`, run with Node's built-in test runner (`tsx --test`).
+
+GitHub Actions runs the typecheck, every suite and a production build on each push and pull request. Lint runs too, but it only reports for now because some errors are still open.
 
 ## Project layout
 
@@ -91,4 +95,4 @@ Lighthouse against a real production build (`npm run build && npm run start`), f
 
 ## Status
 
-In development, not deployed. No live URL, no CI pipeline — see `docs/production-readiness-checklist.md` before considering a production deploy.
+A solo personal project with no real traffic. Go through [`docs/production-readiness-checklist.md`](docs/production-readiness-checklist.md) before any production deploy.
